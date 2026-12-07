@@ -2,7 +2,7 @@
 
 ## Run Information
 
-- **Date:** 2026-12-06T11:25:24Z
+- **Date:** 2026-12-07T12:32:52Z
 - **Commit:** [`ba6b0b5`](https://github.com/bingli-borland/client_java/commit/ba6b0b5a95b98ad40d2b513f3e446fdfbf94d0ab)
 - **JDK:** 25.0.3 (OpenJDK 64-Bit Server VM)
 - **Benchmark config:** 3 fork(s), 3 warmup, 5 measurement, 4 threads
@@ -15,68 +15,68 @@
 
 | Benchmark | Score | Error | Units | |
 |:----------|------:|------:|:------|:---|
-| codahaleIncNoLabels | 34.12K | ± 1.18K | ops/s | **fastest** |
-| prometheusAdd | 34.09K | ± 169.64 | ops/s | 1.0x slower |
-| prometheusInc | 33.20K | ± 77.31 | ops/s | 1.0x slower |
-| prometheusNoLabelsInc | 32.10K | ± 142.27 | ops/s | 1.1x slower |
-| simpleclientInc | 7.61K | ± 53.80 | ops/s | 4.5x slower |
-| simpleclientNoLabelsInc | 7.59K | ± 11.72 | ops/s | 4.5x slower |
-| simpleclientAdd | 7.51K | ± 55.73 | ops/s | 4.5x slower |
-| openTelemetryInc | 2.92K | ± 400.01 | ops/s | 12x slower |
-| openTelemetryIncNoLabels | 2.81K | ± 521.59 | ops/s | 12x slower |
-| openTelemetryAdd | 2.78K | ± 404.26 | ops/s | 12x slower |
+| prometheusAdd | 34.14K | ± 92.24 | ops/s | **fastest** |
+| prometheusNoLabelsInc | 33.60K | ± 490.38 | ops/s | 1.0x slower |
+| prometheusInc | 33.23K | ± 184.11 | ops/s | 1.0x slower |
+| codahaleIncNoLabels | 32.79K | ± 1.11K | ops/s | 1.0x slower |
+| simpleclientInc | 7.62K | ± 65.88 | ops/s | 4.5x slower |
+| simpleclientNoLabelsInc | 7.58K | ± 31.90 | ops/s | 4.5x slower |
+| simpleclientAdd | 7.46K | ± 316.65 | ops/s | 4.6x slower |
+| openTelemetryAdd | 2.56K | ± 424.40 | ops/s | 13x slower |
+| openTelemetryIncNoLabels | 2.47K | ± 221.88 | ops/s | 14x slower |
+| openTelemetryInc | 2.42K | ± 40.41 | ops/s | 14x slower |
 
 ### HistogramBenchmark
 
 | Benchmark | Score | Error | Units | |
 |:----------|------:|------:|:------|:---|
-| simpleclient | 5.25K | ± 33.52 | ops/s | **fastest** |
-| prometheusClassic | 3.26K | ± 1.82K | ops/s | 1.6x slower |
-| prometheusNative | 2.25K | ± 140.32 | ops/s | 2.3x slower |
-| openTelemetryClassic | 436.53 | ± 32.10 | ops/s | 12x slower |
-| openTelemetryExponential | 301.91 | ± 5.33 | ops/s | 17x slower |
+| simpleclient | 5.25K | ± 114.71 | ops/s | **fastest** |
+| prometheusClassic | 2.51K | ± 458.87 | ops/s | 2.1x slower |
+| prometheusNative | 1.98K | ± 265.03 | ops/s | 2.6x slower |
+| openTelemetryClassic | 412.05 | ± 34.47 | ops/s | 13x slower |
+| openTelemetryExponential | 289.23 | ± 5.25 | ops/s | 18x slower |
 
 ### HistogramTextFormatBenchmark
 
 | Benchmark | Score | Error | Units | |
 |:----------|------:|------:|:------|:---|
-| openMetricsWriteToNull | 24.19K | ± 68.28 | ops/s | **fastest** |
-| prometheusWriteToNull | 24.14K | ± 72.60 | ops/s | 1.0x slower |
+| prometheusWriteToNull | 24.51K | ± 32.51 | ops/s | **fastest** |
+| openMetricsWriteToNull | 24.48K | ± 38.03 | ops/s | 1.0x slower |
 
 ### TextFormatUtilBenchmark
 
 | Benchmark | Score | Error | Units | |
 |:----------|------:|------:|:------|:---|
-| prometheusWriteToByteArray | 432.50K | ± 7.49K | ops/s | **fastest** |
-| prometheusWriteToNull | 428.21K | ± 1.39K | ops/s | 1.0x slower |
-| openMetricsWriteToByteArray | 411.97K | ± 6.45K | ops/s | 1.0x slower |
-| openMetricsWriteToNull | 408.64K | ± 7.12K | ops/s | 1.1x slower |
+| prometheusWriteToByteArray | 428.77K | ± 5.83K | ops/s | **fastest** |
+| prometheusWriteToNull | 417.96K | ± 1.48K | ops/s | 1.0x slower |
+| openMetricsWriteToByteArray | 409.35K | ± 25.26K | ops/s | 1.0x slower |
+| openMetricsWriteToNull | 391.80K | ± 3.93K | ops/s | 1.1x slower |
 
 ### Raw Results
 
 ```
 Benchmark                                            Mode  Cnt          Score        Error  Units
-CounterBenchmark.codahaleIncNoLabels                thrpt   15      34123.928   ± 1178.974  ops/s
-CounterBenchmark.openTelemetryAdd                   thrpt   15       2782.550    ± 404.258  ops/s
-CounterBenchmark.openTelemetryInc                   thrpt   15       2916.656    ± 400.011  ops/s
-CounterBenchmark.openTelemetryIncNoLabels           thrpt   15       2814.991    ± 521.591  ops/s
-CounterBenchmark.prometheusAdd                      thrpt   15      34085.285    ± 169.642  ops/s
-CounterBenchmark.prometheusInc                      thrpt   15      33200.901     ± 77.315  ops/s
-CounterBenchmark.prometheusNoLabelsInc              thrpt   15      32103.728    ± 142.273  ops/s
-CounterBenchmark.simpleclientAdd                    thrpt   15       7510.537     ± 55.726  ops/s
-CounterBenchmark.simpleclientInc                    thrpt   15       7609.208     ± 53.798  ops/s
-CounterBenchmark.simpleclientNoLabelsInc            thrpt   15       7589.188     ± 11.724  ops/s
-HistogramBenchmark.openTelemetryClassic             thrpt   15        436.532     ± 32.100  ops/s
-HistogramBenchmark.openTelemetryExponential         thrpt   15        301.912      ± 5.329  ops/s
-HistogramBenchmark.prometheusClassic                thrpt   15       3259.206   ± 1816.649  ops/s
-HistogramBenchmark.prometheusNative                 thrpt   15       2246.290    ± 140.317  ops/s
-HistogramBenchmark.simpleclient                     thrpt   15       5245.462     ± 33.518  ops/s
-HistogramTextFormatBenchmark.openMetricsWriteToNull  thrpt   15      24189.111     ± 68.277  ops/s
-HistogramTextFormatBenchmark.prometheusWriteToNull  thrpt   15      24136.365     ± 72.596  ops/s
-TextFormatUtilBenchmark.openMetricsWriteToByteArray  thrpt   15     411973.610   ± 6450.087  ops/s
-TextFormatUtilBenchmark.openMetricsWriteToNull      thrpt   15     408635.406   ± 7124.663  ops/s
-TextFormatUtilBenchmark.prometheusWriteToByteArray  thrpt   15     432501.710   ± 7494.195  ops/s
-TextFormatUtilBenchmark.prometheusWriteToNull       thrpt   15     428212.556   ± 1385.143  ops/s
+CounterBenchmark.codahaleIncNoLabels                thrpt   15      32790.274   ± 1108.750  ops/s
+CounterBenchmark.openTelemetryAdd                   thrpt   15       2563.289    ± 424.404  ops/s
+CounterBenchmark.openTelemetryInc                   thrpt   15       2423.137     ± 40.412  ops/s
+CounterBenchmark.openTelemetryIncNoLabels           thrpt   15       2473.010    ± 221.881  ops/s
+CounterBenchmark.prometheusAdd                      thrpt   15      34141.993     ± 92.237  ops/s
+CounterBenchmark.prometheusInc                      thrpt   15      33227.282    ± 184.107  ops/s
+CounterBenchmark.prometheusNoLabelsInc              thrpt   15      33597.186    ± 490.381  ops/s
+CounterBenchmark.simpleclientAdd                    thrpt   15       7456.568    ± 316.652  ops/s
+CounterBenchmark.simpleclientInc                    thrpt   15       7619.655     ± 65.883  ops/s
+CounterBenchmark.simpleclientNoLabelsInc            thrpt   15       7579.280     ± 31.896  ops/s
+HistogramBenchmark.openTelemetryClassic             thrpt   15        412.048     ± 34.466  ops/s
+HistogramBenchmark.openTelemetryExponential         thrpt   15        289.226      ± 5.254  ops/s
+HistogramBenchmark.prometheusClassic                thrpt   15       2507.918    ± 458.872  ops/s
+HistogramBenchmark.prometheusNative                 thrpt   15       1981.081    ± 265.033  ops/s
+HistogramBenchmark.simpleclient                     thrpt   15       5249.822    ± 114.712  ops/s
+HistogramTextFormatBenchmark.openMetricsWriteToNull  thrpt   15      24484.196     ± 38.034  ops/s
+HistogramTextFormatBenchmark.prometheusWriteToNull  thrpt   15      24506.903     ± 32.513  ops/s
+TextFormatUtilBenchmark.openMetricsWriteToByteArray  thrpt   15     409350.272  ± 25264.455  ops/s
+TextFormatUtilBenchmark.openMetricsWriteToNull      thrpt   15     391799.384   ± 3934.336  ops/s
+TextFormatUtilBenchmark.prometheusWriteToByteArray  thrpt   15     428771.876   ± 5825.437  ops/s
+TextFormatUtilBenchmark.prometheusWriteToNull       thrpt   15     417964.478   ± 1483.724  ops/s
 ```
 
 ## Notes
